@@ -1,0 +1,17 @@
+# Personal & sensitive documents — NEVER commit or push
+ApplicationForm.pdf
+Gate Payment Receipt.pdf
+*ApplicationForm*
+*Payment*Receipt*
+*AdmitCard*
+*Admit_Card*
+
+# Temporary & OS files
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+.env
