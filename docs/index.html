@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GATE 2027 CS — Interactive Study Roadmap</title>
+  <meta name="description" content="Interactive 40-day GATE 2027 CS (IIT Madras) roadmap starting with Theory of Computation, syllabus tracker, TOC active-recall lab, PDF vault, timer, and mock tracker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">GATE ’27</div>
+        <div>
+          <h1>CS Study Command Center</h1>
+          <p class="brand-sub">IIT Madras · Starting with <span class="accent-toc">Theory of Computation</span></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="shift-switch" role="group" aria-label="Exam shift">
+          <button class="shift-btn active" data-shift="CS1" title="Sat, 6 Feb 2027 · 9:30 AM IST">CS1</button>
+          <button class="shift-btn" data-shift="CS2" title="Sat, 6 Feb 2027 · 2:30 PM IST">CS2</button>
+          <button class="shift-btn" data-shift="CS3" title="Sun, 7 Feb 2027 · 9:30 AM IST">CS3</button>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Toggle dark/light theme" aria-label="Toggle theme">☀</button>
+        <button id="exportBtn" class="ghost-btn" title="Export progress backup as JSON">Export</button>
+        <label class="ghost-btn file-label" title="Import progress JSON">
+          Import <input type="file" id="importInput" accept="application/json" hidden />
+        </label>
+        <a class="ghost-btn repo-link" href="https://github.com/rakshit-737/gate-2027-cs" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Countdown + KPI Strip -->
+    <section class="hero-strip">
+      <div class="countdown-card">
+        <div class="countdown-meta">
+          <span class="pill-live">● LIVE COUNTDOWN</span>
+          <span id="shiftDateLabel" class="mono muted">Sat, 6 Feb 2027 · 09:30 AM IST</span>
+        </div>
+        <div class="countdown-grid" id="countdown">
+          <div class="cd-unit"><span id="cdDays">--</span><small>days</small></div>
+          <div class="cd-unit"><span id="cdHours">--</span><small>hrs</small></div>
+          <div class="cd-unit"><span id="cdMins">--</span><small>min</small></div>
+          <div class="cd-unit"><span id="cdSecs">--</span><small>sec</small></div>
+        </div>
+        <div class="hero-note">
+          <span>65 Qs · 100 Marks · 180 min</span>
+          <span class="sep">·</span>
+          <span>No neg. marking on MSQ &amp; NAT</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Days Done</span>
+          <div class="kpi-value"><span id="kpiDays">0</span><small>/ 40</small></div>
+          <div class="progress-track"><div id="barDays" class="progress-fill fill-toc"></div></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Syllabus Topics</span>
+          <div class="kpi-value"><span id="kpiTopics">0</span><small id="kpiTopicsTotal">/ 0</small></div>
+          <div class="progress-track"><div id="barTopics" class="progress-fill fill-core"></div></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Weighted Readiness</span>
+          <div class="kpi-value"><span id="kpiMarks">0</span><small>/ 100 M</small></div>
+          <div class="progress-track"><div id="barMarks" class="progress-fill fill-mock"></div></div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Hours Logged</span>
+          <div class="kpi-value"><span id="kpiHours">0.0</span><small>hrs</small></div>
+          <div class="kpi-sub"><span id="kpiStreak">0</span> day streak · <span id="kpiVaultStats">180 PDFs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Workspace sections">
+      <button class="tab active" data-tab="roadmap" role="tab">1 · 40-Day Roadmap</button>
+      <button class="tab" data-tab="vault" role="tab">2 · Syllabus &amp; Vault</button>
+      <button class="tab" data-tab="toc" role="tab">3 · TOC Mastery Lab ★</button>
+      <button class="tab" data-tab="focus" role="tab">4 · Timer &amp; Trap Log</button>
+      <button class="tab" data-tab="mocks" role="tab">5 · Mock Tracker</button>
+    </nav>
+
+    <!-- TAB 1: ROADMAP -->
+    <section id="tab-roadmap" class="tab-panel active">
+      <div class="toolbar">
+        <div class="filter-pills" id="phaseFilters">
+          <button class="pill active" data-phase="all">All (40)</button>
+          <button class="pill" data-phase="today">Today</button>
+          <button class="pill" data-phase="incomplete">Remaining</button>
+          <button class="pill" data-phase="p1">P1 · TOC &amp; CD</button>
+          <button class="pill" data-phase="p2">P2 · Core</button>
+          <button class="pill" data-phase="p3">P3 · Systems</button>
+          <button class="pill" data-phase="p4">P4 · Math</button>
+          <button class="pill" data-phase="p5">P5 · Mocks</button>
+        </div>
+        <div class="search-wrap">
+          <input id="roadmapSearch" type="search" placeholder="Search days or topics... ( / )" />
+        </div>
+      </div>
+
+      <div class="template-banner">
+        <strong>Daily 8–10h Rhythm:</strong>
+        <span>2.5h Notes</span> →
+        <span>2.5h Subject PYQs</span> →
+        <span>2.0h Topic 2 + PYQs</span> →
+        <span>1.0h Error Log &amp; Recall</span> →
+        <span>0.5–1.0h GA + Math Micro-Drill</span>
+      </div>
+
+      <div id="roadmapList" class="roadmap-list"></div>
+    </section>
+
+    <!-- TAB 2: SYLLABUS & VAULT -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="toolbar">
+        <div class="filter-pills" id="vaultFilterMode">
+          <button class="pill active" data-vmode="all">All Sections</button>
+          <button class="pill" data-vmode="notes">Notes Only</button>
+          <button class="pill" data-vmode="pyqs">PYQs Only</button>
+          <button class="pill" data-vmode="books">Reference Books</button>
+        </div>
+        <div class="search-wrap">
+          <input id="vaultSearch" type="search" placeholder="Search 180 PDFs or syllabus topics..." />
+        </div>
+      </div>
+      <div id="vaultContainer" class="vault-grid"></div>
+    </section>
+
+    <!-- TAB 3: TOC MASTERY LAB -->
+    <section id="tab-toc" class="tab-panel">
+      <div class="toc-hero">
+        <div>
+          <h2>Theory of Computation — Active-Recall Lab ★</h2>
+          <p class="muted">Your favourite subject &amp; Phase 1 launchpad (6–9 marks, feeds straight into Compiler Design). Use Quiz Mode to drill the matrices cold before Day 5.</p>
+        </div>
+        <div class="toc-hero-links">
+          <a id="tocNotesLink" class="btn-primary" target="_blank" rel="noopener">Open Notes (74p)</a>
+          <a id="tocPyqLink" class="ghost-btn" target="_blank" rel="noopener">Open 293 PYQs</a>
+          <a id="tocSheetLink" class="ghost-btn" target="_blank" rel="noopener">Cheat Sheet (.md)</a>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3>Active-Recall Flashcards</h3>
+            <p class="muted small">Click card to flip · Mark Mastered to track your confidence.</p>
+          </div>
+          <div class="lab-controls">
+            <span class="mono small" id="fcProgress">0 / 0 mastered</span>
+            <button id="fcShuffle" class="ghost-btn">Shuffle</button>
+            <button id="fcReset" class="ghost-btn">Reset</button>
+          </div>
+        </div>
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+            <div class="fc-face fc-front">
+              <span class="fc-tag" id="fcTag">Regular</span>
+              <div class="fc-text" id="fcQuestion"></div>
+              <span class="fc-hint">Click or press Space to reveal answer</span>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="fc-tag" id="fcTagBack">Answer</span>
+              <div class="fc-text" id="fcAnswer"></div>
+            </div>
+          </div>
+          <div class="fc-nav">
+            <button id="fcPrev" class="ghost-btn">← Prev</button>
+            <button id="fcReview" class="btn-warn">Review Again</button>
+            <button id="fcMaster" class="btn-primary">Got It ✓</button>
+            <button id="fcNext" class="ghost-btn">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3>Decidability Matrix (#1 GATE Trap Table)</h3>
+            <p class="muted small">Key: <strong>D</strong> Decidable · <strong>UD</strong> Undecidable · Toggle Quiz Mode and click cells to test recall.</p>
+          </div>
+          <div class="lab-controls">
+            <button id="decQuizToggle" class="ghost-btn">Quiz Mode: OFF</button>
+            <button id="decRevealAll" class="ghost-btn">Reveal All</button>
+          </div>
+        </div>
+        <div class="table-scroll" id="decidabilityWrap"></div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3>Closure Properties Matrix</h3>
+            <p class="muted small">Remember: <strong>CFL ∩ Regular = CFL</strong> and <strong>DCFL ∩ Regular = DCFL</strong>.</p>
+          </div>
+          <div class="lab-controls">
+            <button id="clQuizToggle" class="ghost-btn">Quiz Mode: OFF</button>
+            <button id="clRevealAll" class="ghost-btn">Reveal All</button>
+          </div>
+        </div>
+        <div class="table-scroll" id="closureWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TIMER & TRAP LOG -->
+    <section id="tab-focus" class="tab-panel">
+      <div class="two-col">
+        <div class="lab-card timer-card">
+          <div class="lab-header">
+            <h3>Focus / Mock Exam Timer</h3>
+            <select id="timerSubject" class="select-input"></select>
+          </div>
+          <div class="timer-presets">
+            <button class="pill active" data-mins="25">25m Pomodoro</button>
+            <button class="pill" data-mins="50">50m Deep Block</button>
+            <button class="pill" data-mins="180">180m Full Mock</button>
+          </div>
+          <div class="timer-display mono" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button id="timerStart" class="btn-primary">Start</button>
+            <button id="timerReset" class="ghost-btn">Reset</button>
+            <button id="timerLogBtn" class="ghost-btn">Log Elapsed</button>
+          </div>
+          <div class="session-log">
+            <h4>Recent Study Sessions</h4>
+            <ul id="sessionList"></ul>
+          </div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <div>
+              <h3>Mistake &amp; GATE Trap Log</h3>
+              <p class="muted small">Capture every PYQ trap you fall for; review 48h before Feb 6.</p>
+            </div>
+            <button id="exportTrapsMd" class="ghost-btn">Export .md</button>
+          </div>
+          <form id="trapForm" class="trap-form">
+            <select id="trapSubject" class="select-input" required></select>
+            <input id="trapText" type="text" placeholder="e.g., Equal substrings '01' and '10' is REGULAR (not just CFL)!" required />
+            <button type="submit" class="btn-primary">Add Trap</button>
+          </form>
+          <div class="trap-filters">
+            <input id="trapSearch" type="search" placeholder="Filter traps..." />
+          </div>
+          <ul id="trapList" class="trap-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MOCK TRACKER -->
+    <section id="tab-mocks" class="tab-panel">
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3>Official Paper &amp; Mock Score Trend</h3>
+            <p class="muted small">Log raw score (/100) for each timed paper. Target steady improvement toward your goal rank.</p>
+          </div>
+          <button id="addMockBtn" class="btn-primary">+ Add Custom Mock</button>
+        </div>
+        <div id="mockChartWrap" class="chart-wrap"></div>
+      </div>
+
+      <div class="lab-card">
+        <div class="table-scroll">
+          <table class="data-table" id="mockTable">
+            <thead>
+              <tr>
+                <th>Paper</th>
+                <th>Scheduled</th>
+                <th>Score (/100)</th>
+                <th>Time (min)</th>
+                <th>Silly Errors</th>
+                <th>Notes</th>
+                <th>Files</th>
+              </tr>
+            </thead>
+            <tbody id="mockTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>Progress is saved automatically in your browser (<code>localStorage</code>). Use <strong>Export</strong> to keep a JSON backup.</span>
+    <span class="footer-right">
+      <button id="resetAllBtn" class="text-danger-btn">Reset all saved progress</button>
+    </span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
